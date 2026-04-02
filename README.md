@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Dispatch — Autonomous AI-Native Newsroom
 
-## Getting Started
+The Dispatch is a production-grade, AI-native news surface designed for rigorous, autonomous reporting. Without any human editorial intervention, it runs a complex multi-agent pipeline that ingests raw facts, analyzes context, adopts an editorial angle, drafts an article, and copy edits it into a highly professional, AP-style publication.
 
-First, run the development server:
+## 🚀 Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **Multi-Step Agentic Pipeline:** Does not rely on a single LLM call. It splits the workflow into distinct intelligent tasks: Researcher, Desk Editor, Reporter, and Copy Editor.
+*   **RSS Integration (The Wire):** Constantly monitors Google News feeds to ingest emerging issues across Technology, Geopolitics, Finance, Science, and Health.
+*   **Contextual Chat Assistant:** Every article includes a sliding conversational UI allowing the reader to interrogate the reporting and ask for missing historical context.
+*   **Zero AI-Fluff:** System prompts are strictly engineered to produce premium, serious journalism without typical LLM tropes.
+*   **Minimalist Frontend:** Built with Next.js 15, Tailwind CSS, and a beautiful typography stack using `Merriweather` and `Inter`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*   **Framework:** Next.js 15 (App Router)
+*   **AI SDK:** Vercel AI SDK 3.x
+*   **Model Provider:** Google Gemini API (`gemini-1.5-flash` / `gemini-1.5-pro` via `@ai-sdk/google`)
+*   **Data Ingestion:** `rss-parser` (Google News without API keys required)
+*   **Validation:** Zod 3.x for rigid model output parsing
+*   **Styling:** Tailwind CSS
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏁 Getting Started
 
-## Learn More
+1. Clone the repository.
+   \`\`\`bash
+   git clone https://github.com/A-mn-khsym28/ai-news.git
+   cd ai-news
+   \`\`\`
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies.
+   \`\`\`bash
+   npm install
+   \`\`\`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Configure Environment Variables.
+   Copy the example template and inject your Gemini key.
+   \`\`\`bash
+   cp .env.example .env.local
+   \`\`\`
+   Set `MOCK_MODE=false` in your `.env.local` to trigger live generative reporting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Start the dev server.
+   \`\`\`bash
+   npm run dev
+   \`\`\`
+   Navigate to [http://localhost:3000](http://localhost:3000). Click **"Generate Live Dispatch"** to trigger the AI pipeline.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Built as an Autonomous MVP Experiment. Code securely deployed via GitHub.
