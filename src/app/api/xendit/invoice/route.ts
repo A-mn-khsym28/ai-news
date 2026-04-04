@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
-import Xendit from 'xendit-node';
 
-const xenditClient = new Xendit({ secretKey: process.env.XENDIT_SECRET_KEY! });
+export const runtime = 'edge';
 
 const PRICE_IDR = 75000;
 const PLAN_NAME = 'The Dispatch Premium — Monthly';
@@ -24,22 +23,25 @@ export async function POST(req: NextRequest) {
 
     const email = profile?.email || user.email || '';
     const name = profile?.full_name || email;
-
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
-    // Create a Xendit Invoice (hosted payment page)
-    const { Invoice } = xenditClient;
-    const invoice = await Invoice.createInvoice({
-      data: {
-        externalId: `sub_${user.id}_${Date.now()}`,
+    // Call Xendit REST API directly (works on Edge runtime)
+    const xenditRes = await fetch('https://api.xendit.co/v2/invoices', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Basic ${btoa(process.env.XENDIT_SECRET_KEY + ':')}`,
+      },
+      body: JSON.stringify({
+        external_id: `sub_${user.id}_${Date.now()}`,
         amount: PRICE_IDR,
-        payerEmail: email,
+        payer_email: email,
         description: PLAN_NAME,
         currency: 'IDR',
-        successRedirectUrl: `${baseUrl}/pricing?success=true`,
-        failureRedirectUrl: `${baseUrl}/pricing?canceled=true`,
+        success_redirect_url: `${baseUrl}/pricing?success=true`,
+        failure_redirect_url: `${baseUrl}/pricing?canceled=true`,
         customer: {
-          givenNames: name,
+          given_names: name,
           email,
         },
         items: [{
@@ -48,12 +50,18 @@ export async function POST(req: NextRequest) {
           price: PRICE_IDR,
           category: 'Digital Subscription',
         }],
-        // Store user ID in metadata so webhook can update their profile
         metadata: { userId: user.id },
-      }
+      }),
     });
 
-    return NextResponse.redirect(invoice.invoiceUrl as string);
+    if (!xenditRes.ok) {
+      const err = await xenditRes.text();
+      console.error('[Xendit] Invoice creation failed:', err);
+      return NextResponse.redirect(new URL('/pricing?canceled=true', req.url));
+    }
+
+    const invoice = await xenditRes.json();
+    return NextResponse.redirect(invoice.invoice_url);
   } catch (err: any) {
     console.error('[Xendit Invoice Error]', err);
     return NextResponse.redirect(new URL('/pricing?canceled=true', req.url));

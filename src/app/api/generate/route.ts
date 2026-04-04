@@ -3,6 +3,9 @@ import { runPipeline } from '@/lib/editorial-pipeline';
 import { fetchWireEvents, TOPICS } from '@/lib/wire';
 import { supabaseAdmin } from '@/utils/supabase/admin';
 
+export const runtime = 'edge';
+
+
 function generateSlug(text: string) {
   return text.toString().toLowerCase()
     .replace(/\s+/g, '-')

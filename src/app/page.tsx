@@ -2,7 +2,9 @@ import { createClient } from '@/utils/supabase/server';
 import ArticleCard from '@/components/ArticleCard';
 import PipelineStatus from '@/components/PipelineStatus';
 
-export const revalidate = 0; // Force dynamic rendering so layout doesn't stale cache the articles
+export const runtime = 'edge';
+export const revalidate = 0;
+
 
 export default async function Home() {
   const supabase = await createClient();

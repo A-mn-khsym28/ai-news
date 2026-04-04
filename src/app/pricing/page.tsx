@@ -1,6 +1,9 @@
 import { createClient } from '@/utils/supabase/server';
 import Link from 'next/link';
-import { Check, Zap, Shield, Star, Newspaper } from 'lucide-react';
+import { Check, Zap, Shield, Star } from 'lucide-react';
+
+export const runtime = 'edge';
+
 
 export const metadata = {
   title: 'Go Premium | The Dispatch',

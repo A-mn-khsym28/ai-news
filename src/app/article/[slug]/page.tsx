@@ -9,6 +9,9 @@ import BriefDigest from '@/components/BriefDigest';
 import ChatPanel from '@/components/ChatPanel';
 import AdBanner from '@/components/AdBanner';
 
+export const runtime = 'edge';
+
+
 async function getArticle(slug: string) {
   // Use admin client to always fetch article metadata (bypasses RLS)
   const { data, error } = await supabaseAdmin
