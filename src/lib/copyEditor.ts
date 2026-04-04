@@ -1,7 +1,9 @@
 import { generateObject } from 'ai';
-import { google } from '@ai-sdk/google';
+import { createGroq } from '@ai-sdk/groq';
 import { z } from 'zod';
 import { DraftArticle, FactSheet, FinalArticle, RawNewsEvent } from './types';
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
 
 const finalSchema = z.object({
   headline: z.string().describe("A powerful, factual, serious masthead headline."),
@@ -31,10 +33,10 @@ Tasks:
   `;
 
   const { object } = await generateObject({
-    model: google('gemini-1.5-pro-latest'), // Final polish needs maximum reasoning
+    model: groq('meta-llama/llama-4-scout-17b-16e-instruct'),
     schema: finalSchema,
     prompt: prompt,
-    temperature: 0.3, // Low temp for editorial consistency
+    temperature: 0.3,
   });
 
   return {

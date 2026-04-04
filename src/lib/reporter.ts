@@ -1,6 +1,8 @@
 import { generateText } from 'ai';
-import { google } from '@ai-sdk/google';
+import { createGroq } from '@ai-sdk/groq';
 import { FactSheet, ArticleBrief, DraftArticle } from './types';
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function draftArticle(factSheet: FactSheet, brief: ArticleBrief): Promise<DraftArticle> {
   const systemPrompt = `
@@ -28,7 +30,7 @@ Write the final story. Do not include markdown formatting like "**Headline:**" i
   `;
 
   const { text } = await generateText({
-    model: google('gemini-1.5-flash'),
+    model: groq('llama-3.3-70b-versatile'),
     prompt: systemPrompt,
     temperature: 0.6,
   });

@@ -9,13 +9,19 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^0.0.14",
-    "@ai-sdk/react": "^3.0.144",
-    "ai": "^3.1.26",
+    "@ai-sdk/google": "^3.0.55",
+    "@ai-sdk/groq": "^3.0.32",
+    "@ai-sdk/react": "^3.0.145",
+    "@supabase/ssr": "^0.10.0",
+    "@supabase/supabase-js": "^2.101.1",
+    "ai": "^6.0.143",
+    "lucide-react": "^1.7.0",
     "next": "16.2.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "rss-parser": "^3.13.0",
+    "stripe": "^21.0.1",
+    "xendit-node": "^7.0.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

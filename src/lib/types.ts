@@ -3,6 +3,7 @@ export interface RawNewsEvent {
   title: string;
   description: string;
   url: string;
+  urlToImage: string | null;
   source: string;
   publishedAt: string;
   topic: string;

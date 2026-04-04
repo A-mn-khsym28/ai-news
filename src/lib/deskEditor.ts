@@ -1,6 +1,8 @@
 import { generateObject } from 'ai';
-import { google } from '@ai-sdk/google';
+import { createGroq } from '@ai-sdk/groq';
 import { z } from 'zod';
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
 import { FactSheet, ArticleBrief } from './types';
 
 const briefSchema = z.object({
@@ -27,7 +29,7 @@ Your job is NOT to write the article. Your job is to provide specific guidance (
 `;
 
   const { object } = await generateObject({
-    model: google('gemini-1.5-flash'), // Flash is great and fast for structured meta-decisions
+    model: groq('meta-llama/llama-4-scout-17b-16e-instruct'),
     schema: briefSchema,
     prompt: prompt,
     temperature: 0.4,

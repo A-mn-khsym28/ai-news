@@ -1,6 +1,8 @@
 import { generateObject } from 'ai';
-import { google } from '@ai-sdk/google';
+import { createGroq } from '@ai-sdk/groq';
 import { z } from 'zod';
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
 import { RawNewsEvent, FactSheet } from './types';
 
 export const factSheetSchema = z.object({
@@ -28,10 +30,10 @@ Provide background context assuming the reader knows nothing about the history o
 `;
 
   const { object } = await generateObject({
-    model: google('gemini-1.5-pro-latest'), // Use Pro for deep context extraction
+    model: groq('meta-llama/llama-4-scout-17b-16e-instruct'),
     schema: factSheetSchema,
     prompt: prompt,
-    temperature: 0.2, // Keep it factual and grounded
+    temperature: 0.2,
   });
 
   return object as FactSheet;
